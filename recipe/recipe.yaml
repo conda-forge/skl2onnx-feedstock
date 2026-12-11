@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: skl2onnx
-  version: "1.20.0"
+  version: "1.21.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/skl2onnx-${{ version }}.tar.gz
-  sha256: c74ea827d92ba186fe659695e8fc989cd97bfc320edce3d32b9936a5878da10a
+  sha256: d184eba0bb573ac5f59510b107b06672ec5c449f3b1e6f1a91df47d7bc550fc0
 
 build:
   number: 0
@@ -21,15 +21,13 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools
+    - setuptools >=70
   run:
     - python >=${{ python_min }}
-    - numpy >=1.15
+    - numpy >=1.21.1
     - onnx >=1.2.1
-    - onnxconverter-common >=1.7.0
-    - protobuf
     - scikit-learn >=1.1
-    - scipy >=1.0
+    - scipy >=1.7.0
     - packaging
 
 tests:
@@ -37,7 +35,9 @@ tests:
       imports:
         - skl2onnx
         - skl2onnx.algebra
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - pip
@@ -52,6 +52,7 @@ about:
   homepage: https://github.com/onnx/sklearn-onnx
 
 extra:
+  feedstock-name: skl2onnx
   recipe-maintainers:
     - xhochy
     - janjagusch
