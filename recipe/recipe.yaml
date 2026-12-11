@@ -35,7 +35,9 @@ tests:
       imports:
         - skl2onnx
         - skl2onnx.algebra
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - pip
@@ -50,6 +52,7 @@ about:
   homepage: https://github.com/onnx/sklearn-onnx
 
 extra:
+  feedstock-name: skl2onnx
   recipe-maintainers:
     - xhochy
     - janjagusch
